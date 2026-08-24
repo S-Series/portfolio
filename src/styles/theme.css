@@ -1,0 +1,23 @@
+@font-face {
+  font-family: 'Notebook Handwriting';
+  src: url('/notebook/handwriting.ttf') format('truetype');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+:root {
+  --ink: #36332e;
+  --ink-soft: #6f675b;
+  --paper: #f7f1e3;
+  --paper-light: #fffaf0;
+  --paper-deep: #e5dcc6;
+  --rule-blue: rgb(92 132 171 / 18%);
+  --margin-red: rgb(177 81 72 / 28%);
+  --pencil-line: rgb(54 51 46 / 42%);
+  color: var(--ink);
+  background: var(--paper-deep);
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}

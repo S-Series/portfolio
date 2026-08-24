@@ -57,6 +57,7 @@ const createSnapshot = () => {
 
   const clone = source.cloneNode(true) as HTMLElement
   const capturedScroll = window.scrollY
+  const sourceHeader = source.querySelector<HTMLElement>('.site-header')
 
   clone
     .querySelectorAll('.page-turn-overlay, .sidebar-backdrop, .sidebar-menu')
@@ -76,11 +77,20 @@ const createSnapshot = () => {
   clone.style.transformOrigin = 'top left'
 
   const clonedHeader = clone.querySelector<HTMLElement>('.site-header')
-  if (clonedHeader) {
+  if (clonedHeader && sourceHeader) {
+    const headerStyle = getComputedStyle(sourceHeader)
+    const headerSpacer = document.createElement('div')
+    const headerBlockSize =
+      sourceHeader.getBoundingClientRect().height + Number.parseFloat(headerStyle.marginBottom)
+
+    headerSpacer.className = 'page-turn-header-spacer'
+    headerSpacer.style.height = `${headerBlockSize}px`
+    clonedHeader.before(headerSpacer)
     clonedHeader.style.position = 'absolute'
     clonedHeader.style.top = `${capturedScroll}px`
     clonedHeader.style.right = '0'
     clonedHeader.style.left = '0'
+    clonedHeader.style.marginBottom = '0'
   }
 
   viewport.append(clone)
@@ -252,135 +262,4 @@ onBeforeUnmount(cancel)
   </div>
 </template>
 
-<style>
-.page-turn-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  overflow: hidden;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 31px,
-      var(--rule-blue) 32px,
-      transparent 33px
-    ),
-    url('/notebook/paper-grain.svg') repeat,
-    var(--paper);
-  pointer-events: auto;
-  user-select: none;
-}
-
-.page-turn-book-mount,
-.page-turn-book,
-.page-turn-book.stf__parent,
-.page-turn-book .stf__wrapper,
-.page-turn-book .stf__block {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.page-turn-book-mount,
-.page-turn-book {
-  position: absolute;
-  inset: 0;
-}
-
-.page-turn-book .stf__wrapper {
-  position: relative;
-  padding-bottom: 0 !important;
-}
-
-.page-turn-page {
-  position: relative;
-  overflow: hidden;
-  background: var(--paper-light);
-  color: var(--ink);
-  backface-visibility: hidden;
-}
-
-.page-turn-page--snapshot,
-.page-turn-next-slot,
-.page-turn-snapshot-viewport {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.page-turn-page--next,
-.page-turn-next-slot {
-  background: var(--paper);
-}
-
-.page-turn-snapshot-clone {
-  position: absolute !important;
-  top: 0;
-  left: 0;
-  max-width: none !important;
-}
-
-.page-turn-interlude-paper,
-.page-turn-underlay-paper {
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 31px,
-      var(--rule-blue) 32px,
-      transparent 33px
-    ),
-    url('/notebook/paper-grain.svg') repeat,
-    var(--paper-light);
-}
-
-.page-turn-interlude-paper {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-}
-
-.page-turn-interlude-paper::before,
-.page-turn-underlay-paper::before {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: clamp(18px, 2.2vw, 34px);
-  width: 2px;
-  background: var(--margin-red);
-  content: '';
-}
-
-.page-turn-kicker {
-  margin-bottom: 12px;
-  font-family: 'Notebook Handwriting', 'Segoe Print', cursive;
-  font-size: clamp(0.9rem, 2vw, 1.3rem);
-  letter-spacing: 0.08em;
-  opacity: 0.42;
-}
-
-.page-turn-title {
-  font-family: 'Notebook Handwriting', 'Segoe Print', cursive;
-  font-size: clamp(4rem, 12vw, 9rem);
-  font-weight: 400;
-  line-height: 0.9;
-  opacity: 0.2;
-  transform: rotate(-2deg);
-}
-
-.page-turn-title-line {
-  width: min(72%, 520px);
-  height: 22px;
-  margin-top: 8px;
-  background: url('/notebook/pencil-underline.svg') center / 100% 100% no-repeat;
-  opacity: 0.26;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-turn-overlay {
-    display: none !important;
-  }
-}
-</style>
+<style src="./PageTurnOverlay.css"></style>

@@ -1,0 +1,75 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+body.is-page-turning {
+  overflow: hidden;
+}
+
+body::selection {
+  background: #d8c77f;
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+.eyebrow,
+.panel-kicker,
+.project-status,
+.experiment-status,
+dt,
+button,
+.nav-links,
+.sidebar-menu {
+  font-family: 'Notebook Handwriting', 'Segoe Print', cursive;
+  font-weight: 400 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

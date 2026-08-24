@@ -1,0 +1,71 @@
+.paper-lift {
+  --paper-lift-corner: 38px;
+  --paper-lift-x: 1.4deg;
+  --paper-lift-y: -2.2deg;
+  --paper-lift-perspective: 900px;
+  --paper-lift-duration: 260ms;
+  --paper-lift-rotation: 0deg;
+  --paper-lift-shadow-x: 9px;
+  --paper-lift-shadow-y: 11px;
+  --paper-lift-shadow-blur: 6px;
+  --paper-lift-shadow-color: rgb(63 54 43 / 18%);
+  --paper-lift-fold-opacity: 0.96;
+  --paper-lift-base-filter: brightness(1);
+
+  position: relative;
+  isolation: isolate;
+  filter: var(--paper-lift-base-filter);
+  transform: perspective(var(--paper-lift-perspective)) rotateZ(var(--paper-lift-rotation));
+  transform-origin: left top;
+  transform-style: preserve-3d;
+  transition:
+    filter var(--paper-lift-duration) ease,
+    transform var(--paper-lift-duration) cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+
+.paper-lift::after {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  z-index: 4;
+  width: var(--paper-lift-corner);
+  height: var(--paper-lift-corner);
+  background: linear-gradient(135deg, #d8cdb5 0%, #f1e9d8 48%, #fffdf8 100%);
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  content: '';
+  filter: drop-shadow(-5px -5px 5px rgb(63 54 43 / 18%));
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(7px, 7px) scale(0.24) rotate(3deg);
+  transform-origin: right bottom;
+  transition:
+    opacity var(--paper-lift-duration) ease,
+    transform var(--paper-lift-duration) cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+
+.paper-lift:not(.is-paper-lift-disabled):is(:hover, :focus-visible, .is-paper-lifted),
+.paper-lift-trigger:not(.is-paper-lift-disabled):is(:hover, :focus-visible, .is-paper-lifted)
+  .paper-lift:not(.is-paper-lift-disabled) {
+  filter: var(--paper-lift-base-filter)
+    drop-shadow(
+      var(--paper-lift-shadow-x) var(--paper-lift-shadow-y) var(--paper-lift-shadow-blur)
+        var(--paper-lift-shadow-color)
+    );
+  transform: perspective(var(--paper-lift-perspective)) rotateX(var(--paper-lift-x))
+    rotateY(var(--paper-lift-y)) rotateZ(var(--paper-lift-rotation));
+}
+
+.paper-lift:not(.is-paper-lift-disabled):is(:hover, :focus-visible, .is-paper-lifted)::after,
+.paper-lift-trigger:not(.is-paper-lift-disabled):is(:hover, :focus-visible, .is-paper-lifted)
+  .paper-lift:not(.is-paper-lift-disabled)::after {
+  opacity: var(--paper-lift-fold-opacity);
+  transform: translate(0, 0) scale(1) rotate(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-lift,
+  .paper-lift::after {
+    animation: none;
+    transition: none;
+  }
+}

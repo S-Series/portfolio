@@ -1,0 +1,436 @@
+.screen-section {
+  position: relative;
+  padding: clamp(44px, 7vw, 88px) 0;
+}
+
+.hero-section {
+  padding-top: 0;
+}
+
+.screen-section + .screen-section::before {
+  position: absolute;
+  top: 0;
+  right: 4vw;
+  left: 4vw;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--pencil-line) 0 18px, transparent 18px 28px);
+  content: '';
+  opacity: 0.65;
+  transform: rotate(-0.15deg);
+}
+
+.section-inner {
+  width: min(1120px, calc(100% - 36px));
+  margin: 0 auto;
+}
+
+.hero-section::after {
+  position: absolute;
+  top: clamp(28px, 6vw, 76px);
+  right: clamp(20px, 5vw, 80px);
+  width: clamp(54px, 7vw, 86px);
+  aspect-ratio: 1;
+  background: url('/notebook/doodle-star.svg') center / contain no-repeat;
+  content: '';
+  opacity: 0.34;
+  pointer-events: none;
+  transform: rotate(8deg);
+}
+
+.hero-inner,
+.split-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.6fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+
+.skill-section .split-inner {
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
+}
+
+.social-section .section-inner,
+.route-section .section-inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.social-section .section-heading,
+.route-section .section-heading {
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  text-transform: uppercase;
+  transform: rotate(-0.5deg);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: 30px;
+  font-size: clamp(3.6rem, 9vw, 7.4rem);
+  line-height: 0.78;
+  letter-spacing: -0.025em;
+  transform: rotate(-1deg);
+}
+
+h2 {
+  margin-bottom: 24px;
+  font-size: clamp(2.35rem, 5vw, 4.4rem);
+  line-height: 0.9;
+}
+
+h3 {
+  margin-bottom: 10px;
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.hero-description {
+  max-width: 640px;
+  margin-bottom: 28px;
+  padding-left: 18px;
+  border-left: 2px solid var(--margin-red);
+}
+
+.summary-panel,
+.project-card,
+.skill-grid article {
+  position: relative;
+  transform: rotate(var(--paper-rotation, 0deg));
+  transform-origin: center 24%;
+}
+
+.paper-sheet,
+.social-grid a,
+.route-grid a {
+  position: relative;
+  border: 1.5px solid var(--pencil-line);
+  padding: 20px;
+  background:
+    url('/notebook/paper-grain.svg') repeat,
+    var(--paper-light);
+  box-shadow: 5px 7px 0 rgb(79 69 54 / 9%);
+}
+
+.summary-panel {
+  --paper-rotation: 0.35deg;
+
+  margin-top: 12px;
+}
+
+.summary-sheet {
+  padding: 34px 28px 28px;
+  clip-path: polygon(1% 2%, 98% 0, 100% 96%, 96% 100%, 2% 98%, 0 7%);
+}
+
+.tape-piece {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  z-index: 3;
+  display: block;
+  width: 96px;
+  height: 34px;
+  background: url('/notebook/tape.svg') center / 100% 100% no-repeat;
+  opacity: 0.84;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.summary-panel h2 {
+  margin-bottom: 18px;
+  font-size: 2rem;
+}
+
+.summary-panel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-panel li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.summary-panel li::before {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 48% 52% 44% 56%;
+  background: var(--ink);
+  content: '';
+}
+
+.section-heading {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.section-heading::after {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  left: 10px;
+  height: 18px;
+  background: url('/notebook/pencil-underline.svg') center / 100% 100% no-repeat;
+  content: '';
+  opacity: 0.66;
+  transform: rotate(-1deg);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(24px, 3vw, 36px);
+  padding-top: 10px;
+}
+
+.project-card {
+  transition: transform 180ms ease;
+}
+
+.project-sheet {
+  padding: 30px 22px 24px;
+  clip-path: polygon(1% 1%, 99% 1%, 100% 97%, 97% 100%, 2% 99%, 0 5%);
+}
+
+.project-card:nth-child(2) .tape-piece {
+  left: 32%;
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.project-card:nth-child(3) .tape-piece {
+  left: 66%;
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.project-code {
+  display: block;
+  margin-bottom: 12px;
+  font-family: 'Notebook Handwriting', cursive;
+  font-size: 1.2rem;
+}
+
+.project-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 20px;
+  border: 1px solid var(--pencil-line);
+  clip-path: polygon(1% 0, 100% 2%, 98% 97%, 4% 100%, 0 8%);
+  overflow: hidden;
+}
+
+.project-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.link-row a {
+  --paper-lift-rotation: -0.7deg;
+
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 49% 51% 45% 55% / 54% 46% 52% 48%;
+  background: rgb(255 250 240 / 52%);
+  font-family: 'Notebook Handwriting', cursive;
+  font-size: 1.15rem;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.link-row a:nth-child(even) {
+  --paper-lift-rotation: 0.9deg;
+}
+
+.link-row a:not(.paper-lift) {
+  transform: rotate(var(--paper-lift-rotation));
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.skill-grid article {
+  transform: rotate(var(--paper-rotation, 0deg));
+}
+
+.skill-sheet {
+  padding: 24px 24px 20px;
+  clip-path: polygon(0 2%, 99% 1%, 100% 96%, 97% 100%, 2% 99%);
+}
+
+.skill-grid article:nth-child(odd) .tape-piece {
+  left: 18%;
+}
+
+.skill-grid article p,
+.project-card p {
+  margin-bottom: 16px;
+}
+
+.social-grid,
+.route-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.social-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.route-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.route-grid a {
+  grid-column: span 2;
+}
+
+.route-grid a:nth-last-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.social-grid a,
+.route-grid a {
+  --paper-lift-rotation: 0deg;
+
+  display: grid;
+  gap: 8px;
+  min-height: 112px;
+  align-content: center;
+  clip-path: polygon(1% 3%, 97% 0, 100% 92%, 95% 100%, 3% 97%, 0 10%);
+  cursor: pointer;
+  font-family: 'Notebook Handwriting', cursive;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.social-grid a:nth-child(even),
+.route-grid a:nth-child(odd) {
+  --paper-lift-rotation: 0.5deg;
+}
+
+.social-grid a:nth-child(odd),
+.route-grid a:nth-child(even) {
+  --paper-lift-rotation: -0.45deg;
+}
+
+.social-grid .link-label,
+.route-grid .link-label {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.social-grid .link-cue,
+.route-grid .link-cue {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  opacity: 0.62;
+  transition: opacity 180ms ease;
+}
+
+.social-grid a:hover .link-cue,
+.social-grid a:focus-visible .link-cue,
+.social-grid a.is-paper-lifted .link-cue,
+.route-grid a:hover .link-cue,
+.route-grid a:focus-visible .link-cue,
+.route-grid a.is-paper-lifted .link-cue {
+  opacity: 1;
+}
+
+@media (max-width: 860px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .social-section .section-inner,
+  .route-section .section-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .social-section .section-heading,
+  .route-section .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .route-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .route-grid a,
+  .route-grid a:nth-last-child(-n + 2) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 960px) {
+  .skill-section .split-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-inner,
+  .split-inner,
+  .project-grid,
+  .skill-grid,
+  .social-grid,
+  .route-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-section::after {
+    top: 26px;
+    right: 14px;
+    width: 48px;
+  }
+
+  h1 {
+    font-size: clamp(3.4rem, 19vw, 5.6rem);
+  }
+}
