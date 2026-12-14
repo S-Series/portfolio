@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { socialLinks } from '../datas/portfolio'
+</script>
+
 <template>
   <main class="contact-view">
     <section class="contact-hero" aria-labelledby="contact-title">
@@ -5,30 +9,18 @@
         <p class="eyebrow">Get in touch</p>
         <h1 id="contact-title">Contact</h1>
         <p>
-          Portfolio work, interface builds, and Vue-based experiments are good fits. Send the
-          context, deadline, and the shape of the thing you want to make.
+          Web tools, game-adjacent services, and Unity work are all good fits. Send the context,
+          the deadline, and the shape of the thing you want to make.
         </p>
       </div>
 
       <aside class="contact-details" aria-label="Contact details">
         <dl>
-          <div>
-            <dt>Primary</dt>
+          <div v-for="link in socialLinks" :key="link.label">
+            <dt>{{ link.label }}</dt>
             <dd>
-              <a href="https://github.com/S-Series" target="_blank" rel="noopener">
-                github.com/S-Series
-              </a>
+              <a :href="link.url" target="_blank" rel="noopener">{{ link.handle }}</a>
             </dd>
-          </div>
-          <div>
-            <dt>GitHub</dt>
-            <dd>
-              <a href="https://github.com/S-Series" target="_blank" rel="noopener">S-Series</a>
-            </dd>
-          </div>
-          <div>
-            <dt>Response</dt>
-            <dd>Usually within 1-2 days</dd>
           </div>
         </dl>
       </aside>
@@ -44,7 +36,7 @@
       <article>
         <span>02</span>
         <h2>Collaboration</h2>
-        <p>Useful for frontend work, Vue page structure, and portfolio systems.</p>
+        <p>Frontend and backend web work, game data tools, and Unity gameplay systems.</p>
       </article>
 
       <article>

@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
     <header class="page-intro" aria-labelledby="projects-title">
       <p class="eyebrow">Portfolio</p>
       <h1 id="projects-title">Projects</h1>
-      <p>Selected builds with summaries, technology tags, and direct project links.</p>
+      <p>Web services and games I have shipped or am building now, with live links and source.</p>
     </header>
 
     <section class="project-list" aria-label="Portfolio projects">
@@ -110,13 +110,25 @@ onBeforeUnmount(() => {
           :aria-label="`Open ${project.title} website`"
         >
           <PaperLift as="span" class="project-visual__paper" v-bind="paperLiftPresets.photo">
-            <img :src="project.image" :alt="`${project.title} preview`" />
+            <img
+              v-if="project.image"
+              :src="project.image"
+              :alt="`${project.title} preview`"
+              loading="lazy"
+            />
+            <span v-else class="thumb-note">{{ project.title }}</span>
           </PaperLift>
         </a>
 
         <figure v-else ref="projectVisuals" class="project-visual paper-lift-trigger">
           <PaperLift as="span" class="project-visual__paper" v-bind="paperLiftPresets.photo">
-            <img :src="project.image" :alt="`${project.title} preview`" />
+            <img
+              v-if="project.image"
+              :src="project.image"
+              :alt="`${project.title} preview`"
+              loading="lazy"
+            />
+            <span v-else class="thumb-note">{{ project.title }}</span>
           </PaperLift>
         </figure>
       </article>

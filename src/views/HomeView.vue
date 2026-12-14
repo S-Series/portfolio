@@ -1,50 +1,35 @@
 <script setup lang="ts">
 import PaperLift from '../components/PaperLift.vue'
 import { paperLiftPresets } from '../components/PaperLift.presets'
-import { portfolioProjects } from '../datas/portfolio'
+import { portfolioProjects, socialLinks } from '../datas/portfolio'
 
-const projects = portfolioProjects
+const projects = portfolioProjects.slice(0, 3)
 
 const skills = [
   {
-    name: 'Vue',
-    evidence: 'The portfolio is built as a Vue app with routed views and reusable data sections.',
+    name: 'Vue & React',
+    evidence: 'This site runs on Vue 3; WuWa DEV ships a React 19 frontend with drag-and-drop editing.',
   },
   {
     name: 'TypeScript',
-    evidence: 'Project data and application setup use typed structures.',
+    evidence: 'Typed data models and app setup across the web projects.',
   },
   {
-    name: 'Responsive UI',
-    evidence: 'Layouts adapt across desktop and mobile breakpoints.',
+    name: 'Backend & APIs',
+    evidence: 'Node.js gateway for OCR requests, Spring service with PostgreSQL for order flows.',
   },
   {
-    name: 'Interaction',
-    evidence: 'Navigation, project links, and contact routes remain functional.',
+    name: 'Unity & C#',
+    evidence: 'Two long-running games: a rhythm game with its own chart editor, and a roguelite.',
   },
   {
-    name: 'Component Structure',
-    evidence: 'Pages are separated by route and content is mapped from shared data.',
+    name: 'Reliability',
+    evidence: 'Idempotent order handling, concurrent request tests, and automated game checks.',
   },
   {
-    name: 'Git',
-    evidence: 'Project links and repository references are part of the portfolio content.',
+    name: 'Shipping',
+    evidence: 'Deployed on Vercel, Railway, Render, Neon, and Firebase.',
   },
-]
-
-const routes = [
-  { title: 'Projects', path: '/projects' },
-  { title: 'Skills', path: '/skills' },
-  { title: 'Playground', path: '/playground' },
-  { title: 'About', path: '/about' },
-  { title: 'Contact', path: '/contact' },
-]
-
-const socialLinks = [
-  { label: 'Discord', handle: 'Community', url: 'https://discord.com' },
-  { label: 'X', handle: '@sseries', url: 'https://x.com' },
-  { label: 'GitHub', handle: 'S-Series', url: 'https://github.com/S-Series' },
-  { label: 'Ko-fi', handle: 'Support', url: 'https://ko-fi.com' },
 ]
 
 const paperRotation = (index: number, salt: number, range = 0.6) => {
@@ -62,7 +47,7 @@ const paperRotation = (index: number, salt: number, range = 0.6) => {
           <p class="eyebrow">Portfolio</p>
           <h1 id="hero-title">Hello, I'm SSeries.</h1>
           <p class="hero-description">
-            A Vue portfolio foundation with routing, responsive sections, and shared project data.
+            I build web services and games, from OCR pipelines and order systems to a rhythm game and its chart editor.
           </p>
           <div class="link-row">
             <RouterLink to="/projects">Explore Work</RouterLink>
@@ -73,7 +58,7 @@ const paperRotation = (index: number, salt: number, range = 0.6) => {
         <aside class="summary-panel" aria-label="Portfolio summary">
           <span class="tape-piece" aria-hidden="true"></span>
           <div class="paper-sheet summary-sheet">
-            <h2>Frontend Developer</h2>
+            <h2>Web &amp; Game Developer</h2>
             <ul>
               <li v-for="skill in skills" :key="skill.name">{{ skill.name }}</li>
             </ul>
@@ -107,10 +92,17 @@ const paperRotation = (index: number, salt: number, range = 0.6) => {
                 target="_blank"
                 rel="noopener"
               >
-                <img :src="project.image" :alt="`${project.title} preview`" />
+                <img
+                  v-if="project.image"
+                  :src="project.image"
+                  :alt="`${project.title} preview`"
+                  loading="lazy"
+                />
+                <span v-else class="thumb-note">{{ project.status }}</span>
               </PaperLift>
               <div v-else class="project-thumb">
-                <img :src="project.image" :alt="`${project.title} preview`" />
+                <img v-if="project.image" :src="project.image" :alt="`${project.title} preview`" />
+                <span v-else class="thumb-note">{{ project.status }}</span>
               </div>
               <h3>{{ project.title }}</h3>
               <p>{{ project.meta }}</p>
@@ -185,27 +177,6 @@ const paperRotation = (index: number, salt: number, range = 0.6) => {
       </div>
     </section>
 
-    <section class="screen-section route-section" aria-labelledby="routes-title">
-      <div class="section-inner">
-        <div class="section-heading">
-          <p class="eyebrow">Routes</p>
-          <h2 id="routes-title">Pages</h2>
-        </div>
-
-        <div class="route-grid">
-          <PaperLift
-            v-for="route in routes"
-            :key="route.path"
-            :to="route.path"
-            v-bind="paperLiftPresets.card"
-          >
-            <span class="link-label">{{ route.path }}</span>
-            <strong>{{ route.title }}</strong>
-            <span class="link-cue" aria-hidden="true">Open →</span>
-          </PaperLift>
-        </div>
-      </div>
-    </section>
   </main>
 </template>
 

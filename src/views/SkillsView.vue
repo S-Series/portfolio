@@ -1,28 +1,33 @@
 <script setup lang="ts">
 const skillGroups = [
   {
-    title: 'Frontend Core',
-    note: 'UI foundations for building responsive application screens.',
-    items: ['Vue', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+    title: 'Web Frontend',
+    note: 'Routed apps, editors, and data-heavy screens.',
+    items: ['Vue 3', 'React 19', 'TypeScript', 'Next.js', 'Vite', 'Zustand'],
   },
   {
-    title: 'Interface Craft',
-    note: 'The layer used to make an interface usable and consistent.',
-    items: ['Responsive UI', 'Animation', 'Accessibility', 'Design Systems', 'Interaction'],
+    title: 'Backend & Data',
+    note: 'APIs, gateways, and state that has to stay consistent.',
+    items: ['Node.js / Express', 'Spring', 'PostgreSQL', 'Firebase', 'OCR pipelines'],
   },
   {
-    title: 'Build Workflow',
-    note: 'Tools used to ship, inspect, and maintain frontend projects.',
-    items: ['Vite', 'Git', 'GitHub', 'Component Structure', 'Performance'],
+    title: 'Games',
+    note: 'Gameplay systems and the tools that feed them.',
+    items: ['Unity 6', 'C#', 'URP 2D', 'Input System', 'Custom editors'],
+  },
+  {
+    title: 'Ship & Verify',
+    note: 'Getting builds out and keeping them honest.',
+    items: ['Vercel', 'Railway / Render', 'Git & GitHub', 'Automated checks', 'Concurrency tests'],
   },
 ]
 
 const focusItems = [
-  'Reusable Vue components',
-  'Route based page structure',
-  'Adaptive layouts',
-  'Motion with restraint',
-  'Clean project documentation',
+  'Turning game data into usable web tools',
+  'Order and payment flows that survive retries',
+  'Rhythm game chart tooling',
+  'Roguelite combat and progression systems',
+  'Readable docs for every repo',
 ]
 </script>
 
@@ -31,7 +36,7 @@ const focusItems = [
     <header class="page-intro" aria-labelledby="skills-title">
       <p class="eyebrow">Capabilities</p>
       <h1 id="skills-title">Skills</h1>
-      <p>Core languages, frameworks, interface strengths, and build workflow.</p>
+      <p>What I use across web services, backends, and Unity games.</p>
     </header>
 
     <section class="skill-groups" aria-label="Skill groups">

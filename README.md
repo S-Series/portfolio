@@ -1,48 +1,34 @@
-# frontend
+# sseries.dev
 
-This template should help get you started developing with Vue 3 in Vite.
+Personal portfolio of SSeries, live at [sseries.dev](https://sseries.dev/).
+A notebook-themed Vue 3 site with page-turn route transitions.
 
-## Recommended IDE Setup
+## Stack
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Vue 3, Vue Router, TypeScript, Vite
+- [page-flip](https://github.com/Nodlik/StPageFlip) for the route page-turn overlay
+- Handwriting font: Nanum MiRaeNaMu (SIL OFL), split into Latin and Korean `woff2` subsets
 
-## Recommended Browser Setup
+## Editing content
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+| What | Where |
+| --- | --- |
+| Projects (home + /projects) | `src/datas/portfolio.ts` → `portfolioProjects` |
+| Social / contact links | `src/datas/portfolio.ts` → `socialLinks` |
+| Home hero, skill cards | `src/views/HomeView.vue` |
+| Skills, About, Contact, Playground copy | `src/views/*View.vue` |
+| Title, description, Open Graph tags | `index.html` |
 
-## Type Support for `.vue` Imports in TS
+A project without `image` renders a ruled paper placeholder. Put screenshots under `public/`
+as `.webp` (about 1280px wide).
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Development
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
+npm run dev        # local dev server
+npm run build      # type-check + production build
 npm run lint
 ```
+
+Requires Node.js `^20.19.0 || >=22.12.0`.

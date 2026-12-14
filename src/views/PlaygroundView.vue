@@ -5,7 +5,7 @@ const experiments = [
     status: 'Canvas',
     title: 'Canvas Motion',
     meta: 'requestAnimationFrame / 2D drawing context',
-    note: 'A route slot for a native canvas loop and geometry experiments.',
+    note: 'A native canvas loop for geometry and motion studies.',
     details: ['Frame loop', 'Drawing context', 'Resize handling'],
   },
   {
@@ -13,7 +13,7 @@ const experiments = [
     status: 'Input',
     title: 'Pointer Depth',
     meta: 'Pointer event mapping / camera tilt',
-    note: 'A route slot for mapping pointer input into scene state.',
+    note: 'Mapping pointer input into camera tilt and scene depth.',
     details: ['Pointer tracking', 'Rotation bias', 'Depth scaling'],
   },
   {
@@ -21,7 +21,7 @@ const experiments = [
     status: 'Next',
     title: 'Future Track',
     meta: 'WebGL / Three.js / shader experiments',
-    note: 'This route can grow into WebGL, Three.js, shader, or physics experiments later.',
+    note: 'Planned WebGL, shader, and physics experiments.',
     details: ['Three.js scene', 'Shader pass', 'Physics motion'],
   },
 ]
@@ -32,15 +32,15 @@ const experiments = [
     <header class="page-intro" aria-labelledby="playground-title">
       <p class="eyebrow">Experiments</p>
       <h1 id="playground-title">Playground</h1>
-      <p>A route reserved for interactive prototypes and technical experiments.</p>
+      <p>Small interactive prototypes and technical experiments.</p>
     </header>
 
     <section class="output-slot" aria-labelledby="output-title">
       <div>
         <p class="eyebrow">Output Slot</p>
-        <h2 id="output-title">Experiment output mounts here</h2>
+        <h2 id="output-title">Work in progress</h2>
       </div>
-      <p>The previous canvas presentation has been removed while the route structure remains.</p>
+      <p>Interactive experiments will be pinned here as they are finished. Until then, these are the notes on the desk.</p>
     </section>
 
     <section class="experiment-list" aria-label="Playground experiment notes">

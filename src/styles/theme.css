@@ -1,9 +1,25 @@
+/*
+ * Nanum MiRaeNaMu (SIL OFL), split by script so Latin pages only download ~20 KB.
+ * The Korean subset is fetched only when Hangul glyphs actually appear on the page.
+ */
 @font-face {
   font-family: 'Notebook Handwriting';
-  src: url('/notebook/handwriting.ttf') format('truetype');
+  src: url('/notebook/handwriting-latin.woff2') format('woff2');
   font-display: swap;
   font-style: normal;
   font-weight: 400;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2190-21FF, U+20AC,
+    U+2122, U+2212;
+}
+
+@font-face {
+  font-family: 'Notebook Handwriting';
+  src: url('/notebook/handwriting-ko.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7A3, U+FF00-FFEF;
 }
 
 :root {

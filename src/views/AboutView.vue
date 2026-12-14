@@ -2,22 +2,22 @@
 const profilePoints = [
   {
     label: 'Focus',
-    value: 'Vue interface builds, responsive portfolio pages, and interaction details.',
+    value: 'Web services that solve a real player or user problem, and the games behind them.',
   },
   {
     label: 'Approach',
-    value: 'Clear page structure first, followed by visual direction and feedback states.',
+    value: 'Get the data flow right first, then the interface, then the polish.',
   },
   {
     label: 'Current',
-    value: 'Expanding this portfolio into a record of projects, skills, and process.',
+    value: 'Running WuWa DEV, and building ReMind and Rotline in Unity.',
   },
 ]
 
 const workNotes = [
-  'Turns rough page ideas into routed, usable Vue screens.',
-  'Keeps layouts responsive and easy to scan.',
-  'Separates content structure from the visual layer.',
+  'Starts from the problem: no public API meant reading stats from screenshots instead.',
+  'Treats state as the hard part: payments, retries, and charts all need a single source of truth.',
+  'Writes down how each repo works, so the next change is easier than the last.',
 ]
 </script>
 
@@ -28,8 +28,9 @@ const workNotes = [
         <p class="eyebrow">Profile</p>
         <h1 id="about-title">About</h1>
         <p>
-          SSeries is a frontend-focused portfolio identity for building responsive and interactive
-          web interfaces. The current work centers on Vue, TypeScript, and page systems.
+          I'm SSeries, a developer working across web services and games. On the web I build
+          frontends in Vue and React with Node.js and Spring behind them; in Unity I build a rhythm
+          game with its own chart editor and a top-down roguelite.
         </p>
       </div>
 
