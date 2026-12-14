@@ -55,3 +55,4 @@ Thumbs.db
 
 # Vite temporary files
 *.timestamp-*-*.mjs
+.claude/tmp/
