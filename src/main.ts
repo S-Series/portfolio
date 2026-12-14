@@ -1,13 +1,15 @@
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
 
 import './styles/main.css'
 import App from './App.vue'
 import router from './router'
+import { vStick } from './directives/stick'
+import { vTape } from './directives/tape'
 
 const app = createApp(App)
 
-app.use(createPinia())
 app.use(router)
+app.directive('stick', vStick)
+app.directive('tape', vTape)
 
 app.mount('#app')

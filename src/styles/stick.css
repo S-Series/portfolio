@@ -1,0 +1,102 @@
+/*
+ * Memo-sticking entry used by the v-stick directive. Uses the individual
+ * translate/scale/rotate properties so it stacks on top of each element's own
+ * transform (paper rotation, hover lift) instead of replacing it.
+ */
+.stick-in:not(.is-stuck) {
+  opacity: 0;
+}
+
+.stick-in.is-stuck {
+  animation: stick-on 620ms cubic-bezier(0.22, 0.9, 0.3, 1) var(--stick-delay, 0ms) backwards;
+}
+
+.stick-in.is-stuck:nth-child(even) {
+  animation-name: stick-on-alt;
+}
+
+@keyframes stick-on {
+  0% {
+    opacity: 0;
+    translate: 6px -22px;
+    scale: 1.07;
+    rotate: -3deg;
+    filter: drop-shadow(10px 16px 10px rgb(63 54 43 / 22%));
+  }
+
+  55% {
+    opacity: 1;
+    translate: 0 2px;
+    scale: 0.985;
+    rotate: 0.4deg;
+    filter: drop-shadow(2px 3px 2px rgb(63 54 43 / 12%));
+  }
+
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+    filter: none;
+  }
+}
+
+@keyframes stick-on-alt {
+  0% {
+    opacity: 0;
+    translate: -6px -22px;
+    scale: 1.07;
+    rotate: 3deg;
+    filter: drop-shadow(-10px 16px 10px rgb(63 54 43 / 22%));
+  }
+
+  55% {
+    opacity: 1;
+    translate: 0 2px;
+    scale: 0.985;
+    rotate: -0.4deg;
+    filter: drop-shadow(-2px 3px 2px rgb(63 54 43 / 12%));
+  }
+
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+    filter: none;
+  }
+}
+
+/* Tape is slapped on just after the paper lands. */
+.stick-in.is-stuck > .tape-piece,
+.profile-panel.stick-in.is-stuck::before,
+.contact-details.stick-in.is-stuck::before,
+.contact-grid article.stick-in.is-stuck::before,
+.skill-panel.stick-in.is-stuck::before,
+.output-slot.stick-in.is-stuck::before {
+  animation: tape-slap 360ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--stick-delay, 0ms) + 380ms)
+    backwards;
+}
+
+@keyframes tape-slap {
+  from {
+    opacity: 0;
+    scale: 1.35;
+  }
+
+  to {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stick-in:not(.is-stuck) {
+    opacity: 1;
+  }
+
+  .stick-in.is-stuck,
+  .stick-in.is-stuck > .tape-piece,
+  .stick-in.is-stuck::before {
+    animation: none;
+  }
+}

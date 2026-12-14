@@ -1,0 +1,96 @@
+.circle-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 20px;
+  color: var(--ink);
+  font-family: 'Notebook Handwriting', cursive;
+  font-size: 1.3rem;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.circle-link__label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  transition: transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.circle-link__ring {
+  position: absolute;
+  inset: -3px -4px;
+  z-index: 0;
+  width: calc(100% + 8px);
+  height: calc(100% + 6px);
+  overflow: visible;
+  transition: transform 300ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  pointer-events: none;
+}
+
+.circle-link__pass {
+  fill: none;
+  stroke: var(--graphite, #2f2c28);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+.circle-link__pass--main {
+  stroke-width: 1.4px;
+  opacity: 0.95;
+}
+
+.circle-link__pass--echo {
+  stroke-width: 0.8px;
+  opacity: 0.7;
+}
+
+.circle-link:hover .circle-link__label,
+.circle-link:focus-visible .circle-link__label {
+  transform: rotate(5deg) scale(1.08);
+}
+
+.circle-link:hover .circle-link__ring,
+.circle-link:focus-visible .circle-link__ring {
+  transform: rotate(-5deg);
+}
+
+.circle-link:hover .circle-link__pass--main,
+.circle-link:focus-visible .circle-link__pass--main {
+  animation: circle-link-draw 420ms cubic-bezier(0.45, 0.05, 0.3, 1) both;
+}
+
+.circle-link:hover .circle-link__pass--echo,
+.circle-link:focus-visible .circle-link__pass--echo {
+  animation: circle-link-draw 360ms cubic-bezier(0.45, 0.05, 0.3, 1) 300ms both;
+}
+
+.circle-link:focus-visible {
+  outline: none;
+}
+
+@keyframes circle-link-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle-link__label,
+  .circle-link__ring {
+    transition: none;
+  }
+
+  .circle-link:hover .circle-link__pass,
+  .circle-link:focus-visible .circle-link__pass {
+    animation: none;
+  }
+}

@@ -23,7 +23,7 @@ export const paperLiftPresets = {
     foldOpacity: 1,
   },
   thumbnail: {
-    cornerSize: 32,
+    cornerSize: 48,
     liftX: 1.2,
     liftY: -2,
     perspective: 900,

@@ -1,8 +1,16 @@
+/*
+ * Page-curl hover: the bottom-right corner is masked away along a curved fold and its
+ * back side is drawn curling up over the paper, so the paper itself looks lifted instead of a triangle
+ * sliding in on top of it. One animated length (--paper-lift-curl) drives both.
+ */
+@property --paper-lift-curl {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 .paper-lift {
   --paper-lift-corner: 38px;
-  --paper-lift-x: 1.4deg;
-  --paper-lift-y: -2.2deg;
-  --paper-lift-perspective: 900px;
   --paper-lift-duration: 260ms;
   --paper-lift-rotation: 0deg;
   --paper-lift-shadow-x: 9px;
@@ -11,61 +19,69 @@
   --paper-lift-shadow-color: rgb(63 54 43 / 18%);
   --paper-lift-fold-opacity: 0.96;
   --paper-lift-base-filter: brightness(1);
+  --paper-lift-curl: 0px;
 
   position: relative;
   isolation: isolate;
   filter: var(--paper-lift-base-filter);
-  transform: perspective(var(--paper-lift-perspective)) rotateZ(var(--paper-lift-rotation));
+  transform: rotateZ(var(--paper-lift-rotation));
   transform-origin: left top;
-  transform-style: preserve-3d;
+
+  /*
+   * Union of: the corner square inside the fold arc, everything else in the box, and a
+   * 40px margin outside it so the hover drop-shadow is not masked away.
+   */
+  mask:
+    radial-gradient(
+        circle at 0 0,
+        #000 calc(var(--paper-lift-curl) - 0.5px),
+        transparent var(--paper-lift-curl)
+      )
+      right bottom / var(--paper-lift-curl) var(--paper-lift-curl) no-repeat,
+    linear-gradient(#000 0 0) left -40px top -40px /
+      calc(100% + 40px - var(--paper-lift-curl)) calc(100% + 80px) no-repeat,
+    linear-gradient(#000 0 0) left -40px top -40px /
+      calc(100% + 80px) calc(100% + 40px - var(--paper-lift-curl)) no-repeat,
+    linear-gradient(#000 0 0) right -40px top -40px / 40px calc(100% + 80px) no-repeat,
+    linear-gradient(#000 0 0) left -40px bottom -40px / calc(100% + 80px) 40px no-repeat;
+  mask-clip: no-clip;
   transition:
+    --paper-lift-curl var(--paper-lift-duration) cubic-bezier(0.25, 0.8, 0.3, 1),
     filter var(--paper-lift-duration) ease,
-    transform var(--paper-lift-duration) cubic-bezier(0.2, 0.72, 0.24, 1);
+    transform var(--paper-lift-duration) cubic-bezier(0.25, 0.8, 0.3, 1);
 }
 
+/* The curled-back flap: a light, shaded peel whose fold edge matches the mask's arc. */
 .paper-lift::after {
   position: absolute;
-  right: -1px;
-  bottom: -1px;
+  /* Sit on the border-box corner, where the mask cuts, even when the paper has a frame border. */
+  right: calc(-1 * var(--paper-lift-border-right, 0px));
+  bottom: calc(-1 * var(--paper-lift-border-bottom, 0px));
   z-index: 4;
-  width: var(--paper-lift-corner);
-  height: var(--paper-lift-corner);
-  background: linear-gradient(135deg, #d8cdb5 0%, #f1e9d8 48%, #fffdf8 100%);
-  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  width: var(--paper-lift-curl);
+  height: var(--paper-lift-curl);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='1' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23cbbfa6'/%3E%3Cstop offset='.32' stop-color='%23ece3d0'/%3E%3Cstop offset='.58' stop-color='%23fffdf6'/%3E%3Cstop offset='.82' stop-color='%23f0e8d6'/%3E%3Cstop offset='1' stop-color='%23d6cbb3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M100 0C100 55 55 100 0 100C24 74 32 34 5 5C34 32 74 24 100 0Z' fill='url(%23g)' stroke='rgb(110 96 74 / .28)' stroke-width='.7'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   content: '';
-  filter: drop-shadow(-5px -5px 5px rgb(63 54 43 / 18%));
-  opacity: 0;
+  filter: drop-shadow(-3px -3px 4px rgb(63 54 43 / 24%));
+  opacity: var(--paper-lift-fold-opacity);
   pointer-events: none;
-  transform: translate(7px, 7px) scale(0.24) rotate(3deg);
-  transform-origin: right bottom;
-  transition:
-    opacity var(--paper-lift-duration) ease,
-    transform var(--paper-lift-duration) cubic-bezier(0.2, 0.72, 0.24, 1);
 }
 
 .paper-lift:not(.is-paper-lift-disabled):is(:hover, :focus-visible, .is-paper-lifted),
 .paper-lift-trigger:not(.is-paper-lift-disabled):is(:hover, :focus-visible, .is-paper-lifted)
   .paper-lift:not(.is-paper-lift-disabled) {
+  --paper-lift-curl: var(--paper-lift-corner);
+
   filter: var(--paper-lift-base-filter)
     drop-shadow(
       var(--paper-lift-shadow-x) var(--paper-lift-shadow-y) var(--paper-lift-shadow-blur)
         var(--paper-lift-shadow-color)
     );
-  transform: perspective(var(--paper-lift-perspective)) rotateX(var(--paper-lift-x))
-    rotateY(var(--paper-lift-y)) rotateZ(var(--paper-lift-rotation));
-}
-
-.paper-lift:not(.is-paper-lift-disabled):is(:hover, :focus-visible, .is-paper-lifted)::after,
-.paper-lift-trigger:not(.is-paper-lift-disabled):is(:hover, :focus-visible, .is-paper-lifted)
-  .paper-lift:not(.is-paper-lift-disabled)::after {
-  opacity: var(--paper-lift-fold-opacity);
-  transform: translate(0, 0) scale(1) rotate(0);
+  transform: translateY(-2px) rotateZ(var(--paper-lift-rotation));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .paper-lift,
-  .paper-lift::after {
-    animation: none;
+  .paper-lift {
     transition: none;
   }
 }
