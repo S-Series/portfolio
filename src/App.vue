@@ -2,6 +2,7 @@
 import { nextTick, onUnmounted, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRouter } from 'vue-router'
 import PageTurnOverlay from './components/PageTurnOverlay.vue'
+import { locale, setLocale, t, type L10n } from './i18n/locale'
 
 type PageTurnOverlayHandle = {
   cover: (label: string) => Promise<void>
@@ -9,29 +10,31 @@ type PageTurnOverlayHandle = {
   cancel: () => void
 }
 
+const pageLabels: Record<string, L10n> = {
+  home: { ko: '홈', en: 'Home' },
+  projects: { ko: '프로젝트', en: 'Projects' },
+  skills: { ko: '기술', en: 'Skills' },
+  playground: { ko: '실험실', en: 'Playground' },
+  about: { ko: '소개', en: 'About' },
+  contact: { ko: '연락', en: 'Contact' },
+}
+
 const navItems = [
-  { label: 'Home', to: '/' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Skills', to: '/skills' },
-  { label: 'Playground', to: '/playground' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-]
+  { name: 'home', to: '/' },
+  { name: 'projects', to: '/projects' },
+  { name: 'skills', to: '/skills' },
+  { name: 'playground', to: '/playground' },
+  { name: 'about', to: '/about' },
+  { name: 'contact', to: '/contact' },
+] as const
+
+const toggleLocale = () => setLocale(locale.value === 'ko' ? 'en' : 'ko')
 
 const isMenuOpen = ref(false)
 const router = useRouter()
 const turnPhase = ref<'idle' | 'covering' | 'covered' | 'revealing'>('idle')
 const nextPageLabel = ref('')
 const pageTurnRef = ref<PageTurnOverlayHandle>()
-
-const pageLabels: Record<string, string> = {
-  home: 'Home',
-  projects: 'Projects',
-  skills: 'Skills',
-  playground: 'Playground',
-  about: 'About',
-  contact: 'Contact',
-}
 
 const closeMenu = () => {
   isMenuOpen.value = false
@@ -49,7 +52,8 @@ const removeBeforeGuard = router.beforeEach(async (to, from) => {
   if (turnPhase.value !== 'idle') return false
 
   const routeName = String(to.name ?? '')
-  nextPageLabel.value = pageLabels[routeName] ?? 'Next Page'
+  const label = pageLabels[routeName]
+  nextPageLabel.value = label ? t(label) : t({ ko: '다음 페이지', en: 'Next Page' })
   turnPhase.value = 'covering'
 
   try {
@@ -104,13 +108,23 @@ onUnmounted(() => {
 <template>
   <div class="app-shell">
     <header class="site-header">
-      <RouterLink class="brand-mark" to="/" aria-label="Go home">SSeries</RouterLink>
+      <RouterLink class="brand-mark" to="/" :aria-label="t({ ko: '홈으로', en: 'Go home' })">SSeries</RouterLink>
 
       <nav class="nav-links" aria-label="Primary navigation">
         <RouterLink v-for="item in navItems" :key="item.to" :to="item.to">
-          {{ item.label }}
+          {{ t(pageLabels[item.name]!) }}
         </RouterLink>
       </nav>
+
+      <button
+        class="locale-toggle"
+        type="button"
+        :aria-label="locale === 'ko' ? 'Switch to English' : '한국어로 보기'"
+        :lang="locale === 'ko' ? 'en' : 'ko'"
+        @click="toggleLocale"
+      >
+        {{ locale === 'ko' ? 'EN' : '한' }}
+      </button>
 
       <button
         class="menu-toggle"
@@ -119,7 +133,7 @@ onUnmounted(() => {
         aria-controls="sidebar-menu"
         @click="isMenuOpen = !isMenuOpen"
       >
-        Menu
+        {{ t({ ko: '메뉴', en: 'Menu' }) }}
       </button>
     </header>
 
@@ -127,7 +141,7 @@ onUnmounted(() => {
       v-if="isMenuOpen"
       class="sidebar-backdrop"
       type="button"
-      aria-label="Close menu"
+      :aria-label="t({ ko: '메뉴 닫기', en: 'Close menu' })"
       @click="closeMenu"
     ></button>
 
@@ -138,12 +152,14 @@ onUnmounted(() => {
       :class="{ 'is-open': isMenuOpen }"
     >
       <div class="sidebar-head">
-        <span>Navigation</span>
-        <button type="button" aria-label="Close menu" @click="closeMenu">Close</button>
+        <span>{{ t({ ko: '페이지', en: 'Navigation' }) }}</span>
+        <button type="button" :aria-label="t({ ko: '메뉴 닫기', en: 'Close menu' })" @click="closeMenu">
+          {{ t({ ko: '닫기', en: 'Close' }) }}
+        </button>
       </div>
       <nav aria-label="Sidebar navigation">
         <RouterLink v-for="item in navItems" :key="item.to" :to="item.to" @click="closeMenu">
-          {{ item.label }}
+          {{ t(pageLabels[item.name]!) }}
         </RouterLink>
       </nav>
     </aside>

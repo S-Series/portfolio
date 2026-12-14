@@ -69,20 +69,20 @@ li {
     url('/notebook/paper-grain.svg') repeat,
     rgb(255 250 240 / 72%);
   box-shadow: 7px 9px 0 rgb(77 67 52 / 9%);
-  clip-path: polygon(1% 1%, 98% 0, 100% 94%, 97% 100%, 2% 98%, 0 8%);
+  border-radius: 3px 8px 4px 10px / 9px 3px 10px 4px;
   transform: rotate(0.35deg);
 }
 
 .output-slot::before {
   position: absolute;
-  top: -5px;
-  left: 50%;
+  top: -18px;
+  left: var(--tape-x, 50%);
   width: 108px;
   height: 36px;
   background: url('/notebook/tape.svg') center / 100% 100% no-repeat;
   content: '';
   opacity: 0.9;
-  transform: translateX(-50%) rotate(-2deg);
+  transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
 }
 
 .output-slot::after {

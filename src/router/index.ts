@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { findProject } from '../datas/portfolio'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -18,6 +19,13 @@ const router = createRouter({
       path: '/projects',
       name: 'projects',
       component: () => import('../views/ProjectsView.vue'),
+    },
+    {
+      path: '/projects/:slug',
+      name: 'project-detail',
+      component: () => import('../views/ProjectDetailView.vue'),
+      props: true,
+      beforeEnter: (to) => (findProject(String(to.params.slug)) ? true : { name: 'projects' }),
     },
     {
       path: '/skills',

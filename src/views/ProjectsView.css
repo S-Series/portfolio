@@ -2,7 +2,6 @@
   width: min(1060px, calc(100% - 36px));
   margin: 0 auto;
   padding: 0 0 96px;
-  overflow-x: clip;
 }
 
 .page-intro {
@@ -95,7 +94,85 @@ p {
 }
 
 .project-meta {
+  margin-bottom: 6px;
   font-weight: 700;
+}
+
+.project-period {
+  margin-bottom: 16px;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+
+.metric-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.metric-strip li {
+  padding: 5px 10px;
+  border: 1px solid var(--pencil-line);
+  border-radius: 3px 8px 4px 9px / 8px 3px 9px 4px;
+  background: rgb(255 244 196 / 66%);
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.metric-strip li:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+
+.metric-strip li:nth-child(even) {
+  transform: rotate(0.7deg);
+}
+
+.metric-strip strong {
+  color: var(--ink);
+  font-family: 'Notebook Handwriting', cursive;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.group-heading {
+  margin: clamp(40px, 6vw, 72px) 0 8px;
+}
+
+.group-heading h2 {
+  margin-bottom: 6px;
+  font-family: 'Notebook Handwriting', cursive;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.group-heading p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.case-notes {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.case-notes dt {
+  margin-bottom: 2px;
+  color: var(--ink-soft);
+  font-family: 'Notebook Handwriting', cursive;
+  font-size: 1.15rem;
+}
+
+.case-notes dd {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.case-notes ul {
+  margin: 0;
+  padding-left: 1.1em;
 }
 
 .tag-list,
@@ -121,24 +198,11 @@ p {
 }
 
 .project-actions a {
-  --paper-lift-rotation: -0.6deg;
-
-  position: relative;
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  padding: 0 14px;
-  border: 1.5px solid var(--ink);
-  border-radius: 48% 52% 45% 55%;
-  background: rgb(255 250 240 / 52%);
-  font-family: 'Notebook Handwriting', cursive;
-  font-size: 1.15rem;
-  text-decoration: none;
-  overflow: hidden;
+  transform: rotate(-0.6deg);
 }
 
 .project-actions a:nth-child(even) {
-  --paper-lift-rotation: 0.9deg;
+  transform: rotate(0.9deg);
 }
 
 .project-visual {
@@ -153,6 +217,9 @@ p {
 }
 
 .project-visual__paper {
+  --paper-lift-border-right: 10px;
+  --paper-lift-border-bottom: 32px;
+
   position: relative;
   display: block;
   width: 100%;
@@ -163,8 +230,8 @@ p {
   box-shadow:
     0 0 0 1px var(--pencil-line),
     7px 9px 0 rgb(76 66 52 / 10%);
-  clip-path: polygon(1% 0, 99% 2%, 100% 95%, 96% 100%, 2% 98%, 0 7%);
-  overflow: hidden;
+  border-radius: 6px 3px 9px 4px / 3px 8px 4px 10px;
+  /* No overflow clipping here: the hover curl flap sits on the frame's outer corner. */
 }
 
 .project-row:nth-child(even) .project-visual {
@@ -195,18 +262,29 @@ p {
   transform: rotate(-4deg);
 }
 
-.project-visual__paper::before {
+.project-visual::before {
   position: absolute;
-  top: -3px;
-  left: 50%;
-  z-index: 2;
+  top: -17px;
+  left: var(--tape-x, 50%);
+  z-index: 3;
   width: 100px;
   height: 34px;
   background: url('/notebook/tape.svg') center / 100% 100% no-repeat;
   content: '';
   opacity: 0.9;
   pointer-events: none;
-  transform: translateX(-50%) rotate(-2deg);
+  transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
+}
+
+.project-visual__paper .thumb-note {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: repeating-linear-gradient(0deg, transparent 0 27px, var(--rule-blue) 27px 28px);
+  color: var(--ink-soft);
+  font-family: 'Notebook Handwriting', cursive;
+  font-size: clamp(1.4rem, 3vw, 2rem);
 }
 
 .project-visual__paper img {

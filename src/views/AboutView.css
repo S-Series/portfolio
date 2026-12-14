@@ -42,20 +42,20 @@
     url('/notebook/paper-grain.svg') repeat,
     var(--paper-light);
   box-shadow: 6px 8px 0 rgb(77 67 52 / 9%);
-  clip-path: polygon(1% 1%, 98% 0, 100% 95%, 96% 100%, 2% 98%, 0 8%);
+  border-radius: 6px 3px 9px 4px / 3px 8px 4px 10px;
   transform: rotate(0.8deg);
 }
 
 .profile-panel::before {
   position: absolute;
-  top: -5px;
-  left: 50%;
+  top: -17px;
+  left: var(--tape-x, 50%);
   width: 104px;
   height: 35px;
   background: url('/notebook/tape.svg') center / 100% 100% no-repeat;
   content: '';
   opacity: 0.88;
-  transform: translateX(-50%) rotate(-2deg);
+  transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
 }
 
 .eyebrow,

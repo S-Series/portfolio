@@ -73,7 +73,7 @@ li {
     url('/notebook/paper-grain.svg') repeat,
     var(--paper-light);
   box-shadow: 6px 8px 0 rgb(78 68 54 / 9%);
-  clip-path: polygon(1% 1%, 98% 0, 100% 95%, 97% 100%, 2% 98%, 0 8%);
+  border-radius: 4px 10px 3px 7px / 8px 4px 9px 3px;
   transform: rotate(-0.35deg);
   width: 94%;
 }
@@ -89,20 +89,14 @@ li {
 
 .skill-panel::before {
   position: absolute;
-  top: -6px;
-  left: 14%;
+  top: -17px;
+  left: var(--tape-x, 50%);
   width: 102px;
   height: 35px;
   background: url('/notebook/tape.svg') center / 100% 100% no-repeat;
   content: '';
   opacity: 0.84;
-  transform: rotate(-3deg);
-}
-
-.skill-panel:nth-child(even)::before {
-  right: 14%;
-  left: auto;
-  transform: rotate(3deg);
+  transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
 }
 
 .skill-panel ul,
