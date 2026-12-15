@@ -181,6 +181,7 @@ onBeforeUnmount(() => {
                 v-if="project.image"
                 :src="project.image"
                 :alt="`${project.title} preview`"
+                :class="{ 'is-contain': project.imageFit === 'contain' }"
                 loading="lazy"
               />
               <span v-else class="thumb-note">{{ project.title }}</span>
@@ -200,6 +201,7 @@ onBeforeUnmount(() => {
                 v-if="project.image"
                 :src="project.image"
                 :alt="`${project.title} preview`"
+                :class="{ 'is-contain': project.imageFit === 'contain' }"
                 loading="lazy"
               />
               <span v-else class="thumb-note">{{ project.title }}</span>

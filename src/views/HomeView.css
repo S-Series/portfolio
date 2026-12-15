@@ -504,3 +504,8 @@ p {
     gap: 6px;
   }
 }
+
+.is-contain {
+  object-fit: contain !important;
+  background: #1c2142;
+}

@@ -25,6 +25,10 @@ export type PortfolioProject = {
   tags: string[];
   /** Screenshot path under /public. Projects without one render a paper note placeholder. */
   image?: string;
+  /** "contain" letterboxes images whose ratio is far from 16:9 (e.g. a wide result card). */
+  imageFit?: "cover" | "contain";
+  /** Extra screenshots for the detail page. */
+  screens?: { src: string; caption: L10n }[];
   url?: string;
   repo?: string;
 };
@@ -74,7 +78,17 @@ export const portfolioProjects: PortfolioProject[] = [
       en: "Launched in June 2026 and still operated by me: 10,268 page views in the last 90 days, 13 community requests shipped.",
     },
     tags: ["React", "TypeScript", "Fastify", "PaddleOCR", "Supabase", "Redis"],
-    image: "/wuwadev/preview.webp",
+    image: "/wuwadev/card.webp",
+    imageFit: "contain",
+    screens: [
+      {
+        src: "/wuwadev/editor.webp",
+        caption: {
+          ko: "편집 화면: 캐릭터·무기·에코를 고르면 능력치와 점수가 바로 다시 계산됩니다",
+          en: "Editor: pick character, weapon, and echoes; stats and scores recalculate instantly",
+        },
+      },
+    ],
     url: "https://www.wuwa.dev",
     repo: "https://github.com/S-Series/wuthering",
   },

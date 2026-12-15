@@ -158,7 +158,12 @@ const paperRotation = (index: number, salt: number, range = 0.6) => {
               rel="noopener"
             >
               <PaperCurl>
-                <img v-if="featured.image" :src="featured.image" :alt="`${featured.title} preview`" />
+                <img
+                  v-if="featured.image"
+                  :src="featured.image"
+                  :alt="`${featured.title} preview`"
+                  :class="{ 'is-contain': featured.imageFit === 'contain' }"
+                />
                 <span v-else class="thumb-note">{{ featured.title }}</span>
               </PaperCurl>
             </PaperLift>

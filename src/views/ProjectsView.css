@@ -327,3 +327,8 @@ p {
     transition: none;
   }
 }
+
+.is-contain {
+  object-fit: contain !important;
+  background: #1c2142;
+}

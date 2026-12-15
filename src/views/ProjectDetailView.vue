@@ -55,7 +55,11 @@ const siblings = computed(() => {
       </div>
 
       <figure v-if="project.image" v-stick="120" v-tape="`detail-${project.code}`" class="detail-shot">
-        <img :src="project.image" :alt="`${project.title} preview`" />
+        <img
+          :src="project.image"
+          :alt="`${project.title} preview`"
+          :class="{ 'is-contain': project.imageFit === 'contain' }"
+        />
       </figure>
     </header>
 
@@ -77,6 +81,22 @@ const siblings = computed(() => {
         <ol class="flow-steps">
           <li v-for="(step, index) in study.flow" :key="index" v-stick="index * 90">{{ t(step) }}</li>
         </ol>
+      </section>
+
+      <section v-if="project.screens" class="detail-section" aria-labelledby="screens-title">
+        <h2 id="screens-title">{{ t({ ko: '실제 화면', en: 'Screens' }) }}</h2>
+        <div class="screen-grid">
+          <figure
+            v-for="(screen, index) in project.screens"
+            :key="screen.src"
+            v-stick="index * 110"
+            v-tape="`screen-${project.code}-${index}`"
+            class="screen-shot"
+          >
+            <img :src="screen.src" :alt="t(screen.caption)" loading="lazy" />
+            <figcaption>{{ t(screen.caption) }}</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="detail-section" aria-labelledby="stories-title">

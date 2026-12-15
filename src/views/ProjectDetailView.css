@@ -135,6 +135,7 @@ h1::after {
 }
 
 .detail-shot::before,
+.screen-shot::before,
 .story-card::before {
   position: absolute;
   top: -17px;
@@ -147,6 +148,53 @@ h1::after {
   opacity: 0.88;
   pointer-events: none;
   transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
+}
+
+.detail-shot img.is-contain {
+  object-fit: contain;
+  background: #1c2142;
+}
+
+/* Screens */
+
+.screen-grid {
+  display: grid;
+  gap: 48px;
+}
+
+.screen-shot {
+  position: relative;
+  margin: 0;
+  padding: 10px 10px 0;
+  border: 1px solid var(--pencil-line);
+  border-radius: 6px 3px 9px 4px / 3px 8px 4px 10px;
+  background: var(--paper-light);
+  box-shadow: 7px 9px 0 rgb(76 66 52 / 10%);
+}
+
+.screen-shot:nth-child(odd) {
+  --paper-rotation: -0.4deg;
+}
+
+.screen-shot:nth-child(even) {
+  --paper-rotation: 0.5deg;
+}
+
+.screen-shot {
+  transform: rotate(var(--paper-rotation, 0deg));
+}
+
+.screen-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.screen-shot figcaption {
+  padding: 10px 6px 12px;
+  color: var(--ink-soft);
+  font-family: 'Notebook Handwriting', cursive;
+  font-size: 1.15rem;
 }
 
 /* Metrics */
