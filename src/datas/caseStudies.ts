@@ -222,54 +222,90 @@ export const caseStudies: Record<string, CaseStudy> = {
       en: "Before launch, the bar was whether a feature worked. Once real users arrived, what mattered was where they repeat themselves and how wrong values sneak in. Now I first sort out what should change and what must stay, then touch the code.",
     },
   },
-  "alpha-media": {
+  ledgerly: {
     why: {
-      ko: "여행 eSIM의 주문·결제·발급을 다루는 채용 과제입니다. 결제는 됐는데 발급이 안 된 주문, 중간에 창을 닫은 사용자, 동시에 들어온 중복 요청에도 상태가 어긋나지 않아야 했습니다.",
-      en: "A take-home for travel eSIM ordering, payment, and issuance. Orders had to stay consistent through paid-but-not-issued cases, closed tabs, and duplicate concurrent requests.",
+      ko: "중소 유통·도매 회사를 위한 멀티테넌트 ERP SaaS 데모입니다. 모듈 수를 늘리는 대신, 수주에서 수금까지 한 사이클을 어떤 상황에서도 재고와 돈의 숫자가 맞게 만드는 것을 목표로 했습니다. 외부 연동은 모의 시스템이고 모든 데이터는 가상의 MOCK 데이터입니다.",
+      en: "A multi-tenant ERP SaaS demo for small distributors. Instead of adding modules, the goal was one order-to-cash cycle whose stock and money stay correct in every situation. External systems are simulated and all data is mock.",
     },
     flow: [
-      { ko: "주문 생성: 멱등 키로 같은 요청이 두 번 들어와도 주문은 하나만 만들어집니다.", en: "Create order: an idempotency key makes a repeated request yield one order." },
-      { ko: "결제 시도를 주문과 따로 기록하고, PG 웹훅으로 결제를 확정합니다.", en: "Payment attempts are stored apart from the order and confirmed by the PG webhook." },
-      { ko: "발급 작업을 DB 작업 테이블에 넣고, 워커가 SKIP LOCKED로 하나씩 가져가 공급사를 호출합니다.", en: "Issuance jobs go into a DB job table; workers claim them with SKIP LOCKED and call the supplier." },
-      { ko: "서버가 재시작돼도 작업 테이블에서 이어서 처리합니다.", en: "After a restart, work resumes from the job table." },
-      { ko: "실패한 주문은 운영자 화면에서 재시도하거나 환불합니다.", en: "Failed orders are retried or refunded from the admin screen." },
+      { ko: "수주 작성·제출: 여신 한도 안이면 확정, 넘으면 다른 사람의 승인을 기다립니다.", en: "Order: confirmed within the credit limit, otherwise waits for someone else's approval." },
+      { ko: "재고 할당과 부분 출고·반품: 잔량과 원장을 같은 트랜잭션에서 바꿉니다.", en: "Allocation, partial shipment, returns: balance and ledger change in one transaction." },
+      { ko: "청구와 자동 분개: 차변과 대변이 같아야 커밋됩니다.", en: "Invoice and auto journal: commits only when debits equal credits." },
+      { ko: "입금: 은행 통지나 토스 결제가 수신함에 들어오고, 워커가 청구에 매칭합니다.", en: "Payment: bank notices or Toss payments land in an inbox, and a worker matches them to invoices." },
+      { ko: "월 마감과 보고서: 마감한 달에는 전표가 들어가지 않고, 미수금 연령·재고·매출을 봅니다.", en: "Month close and reports: closed months reject entries; aging, stock, and sales reports." },
     ],
     stories: [
       {
-        title: { ko: "중복 결제·발급 막기", en: "Blocking duplicate payment and issuance" },
+        title: { ko: "마지막 재고 1개를 20명이 동시에 잡을 때", en: "Twenty users grabbing the last unit" },
         problem: {
-          ko: "같은 요청이 동시에 들어오면 결제나 발급이 두 번 일어날 수 있습니다.",
-          en: "Concurrent duplicates could charge or issue twice.",
+          ko: "원장만 합산하면 동시에 들어온 두 요청이 서로의 미커밋 행을 못 보고 둘 다 통과할 수 있습니다.",
+          en: "Summing a ledger lets two concurrent requests miss each other's uncommitted rows and both pass.",
         },
         fix: {
-          ko: "주문 상태와 허용 전이를 먼저 정하고, 유니크 제약·멱등 키·행 잠금·조건부 갱신을 함께 썼습니다.",
-          en: "Defined order states and allowed transitions first, then combined unique constraints, idempotency keys, row locks, and conditional updates.",
+          ko: "잔량 행과 추가 전용 원장을 함께 두고, 읽고 쓰는 대신 조건과 변경을 한 문장에 넣은 조건부 UPDATE로 바뀐 행이 1건인지 확인했습니다.",
+          en: "Kept a balance row next to an append-only ledger, and used a conditional UPDATE (check and change in one statement) instead of read-then-write, verifying one row changed.",
         },
         result: {
-          ko: "동시 요청 20개를 보내는 통합 테스트 4종을 통과했습니다.",
-          en: "Four integration tests firing 20 concurrent requests all pass.",
+          ko: "예약 20건 중 1건만 성공하고 19건은 재고 부족으로 거절됩니다. 원장에는 변경 직후 수량과 요청 ID가 남습니다.",
+          en: "Of 20 reservations exactly one wins and 19 get an insufficient-stock error. The ledger keeps the resulting quantity and request ID.",
         },
       },
       {
-        title: { ko: "외부 호출 실패와 재시작", en: "External failures and restarts" },
+        title: { ko: "테넌트 격리를 실수할 수 없게", en: "Tenant isolation that can't be forgotten" },
         problem: {
-          ko: "공급사 호출이 실패하거나 서버가 재시작되면 결제만 되고 발급이 안 된 주문이 남습니다.",
-          en: "A failed supplier call or a restart can leave an order paid but not issued.",
+          ko: "WHERE tenant_id를 코드마다 붙이는 방식은 한 군데만 빠뜨려도 다른 회사 데이터가 보입니다.",
+          en: "Adding WHERE tenant_id everywhere fails the moment one query forgets it.",
         },
         fix: {
-          ko: "주문·결제 시도·발급 작업을 따로 저장하고, DB 기반 작업 큐와 스케줄러·워커로 외부 호출을 처리했습니다.",
-          en: "Stored orders, payment attempts, and issuance jobs separately, and ran external calls through a DB job queue with a scheduler and workers.",
+          ko: "PostgreSQL 행 수준 보안(RLS)으로 강제했습니다. 앱 역할은 테이블 소유자가 아니라 RLS를 우회할 수 없고, 트랜잭션마다 테넌트 범위를 걸어 커넥션 풀 재사용에도 범위가 남지 않습니다.",
+          en: "Enforced it with PostgreSQL row-level security. The app role owns no tables and can't bypass RLS, and the tenant scope is set per transaction so pooled connections never carry it over.",
         },
         result: {
-          ko: "재시작 후에도 작업이 이어지고, 남은 실패는 운영자 화면에서 복구할 수 있습니다.",
-          en: "Work resumes after restarts, and remaining failures can be recovered from the admin screen.",
+          ko: "범위를 빠뜨리면 '전부 보임'이 아니라 '아무것도 안 보임'으로 실패합니다. 읽기·쓰기 격리와 커넥션 재사용을 통합 테스트로 확인했습니다.",
+          en: "A missing scope fails as 'see nothing', not 'see everything'. Read/write isolation and connection reuse are covered by integration tests.",
+        },
+      },
+      {
+        title: { ko: "돈의 규칙은 DB가 지킨다", en: "Money rules live in the database" },
+        problem: {
+          ko: "애플리케이션 코드에만 규칙이 있으면 버그 하나로 장부가 틀어지고, 고친 흔적도 남지 않습니다.",
+          en: "If rules live only in application code, one bug breaks the books without a trace.",
+        },
+        fix: {
+          ko: "지연 제약 트리거로 차변·대변 균형을 커밋 시점에 검사하고, 마감한 달은 트리거가 거절합니다. 전표·청구·입금은 INSERT와 SELECT 권한만 줘서 잘못된 것은 반대 방향의 새 문서로 바로잡습니다.",
+          en: "A deferred constraint trigger checks debit/credit balance at commit, and a trigger rejects closed months. Entries, invoices, and receipts are INSERT/SELECT only, so mistakes are corrected with a reversing document.",
+        },
+        result: {
+          ko: "마감과 청구 20건이 겹쳐도 각 청구는 마감 전에 들어가거나 거절되고, 시산표는 균형을 유지합니다.",
+          en: "When a close races 20 postings, each one either lands before the close or is refused, and the trial balance stays balanced.",
+        },
+      },
+      {
+        title: { ko: "같은 입금 통지가 여러 번 올 때", en: "The same payment notice arriving many times" },
+        problem: {
+          ko: "은행 통지와 PG 웹훅은 재전송되고, 결제 승인과 웹훅이 동시에 도착하기도 합니다. 두 시스템 사이에는 공통 트랜잭션이 없습니다.",
+          en: "Bank notices and PG webhooks get resent, and a confirm call can race its own webhook. The two systems share no transaction.",
+        },
+        fix: {
+          ko: "서명을 검증한 통지를 수신함에 한 번만 저장하고 워커가 처리합니다. 결제 금액은 서버가 정하고, 돌아온 금액이 다르면 PG에 묻지 않고 거절합니다.",
+          en: "Verified notices are stored once in an inbox and processed by a worker. The server sets the amount and rejects a mismatched return without calling the PG.",
+        },
+        result: {
+          ko: "동일 통지 20건과 워커 20개를 동시에 돌려도 입금 1건, 전표 1건만 생깁니다 (토스는 가짜 서버로 검증, 실제 테스트 키 결제 1건 확인).",
+          en: "Twenty identical notices with 20 workers still produce one receipt and one entry (Toss verified against a fake server, plus one real test-key payment).",
         },
       },
     ],
     stack: [
-      { area: "Frontend", items: "Next.js", use: { ko: "고객 주문 화면, 운영자 백오피스", en: "Customer ordering, admin back office" } },
-      { area: "Backend", items: "Spring Boot, JDK 21", use: { ko: "주문·결제·발급 API, 웹훅, 작업 워커", en: "Order, payment, issuance APIs, webhooks, job workers" } },
-      { area: "Data", items: "PostgreSQL, Flyway", use: { ko: "작업 테이블, 멱등 키, SKIP LOCKED, 마이그레이션", en: "Job table, idempotency keys, SKIP LOCKED, migrations" } },
+      { area: "Frontend", items: "Vue 3, TypeScript, Vite, Pinia", use: { ko: "수주·출고·청구·입금·장부·보고서 화면", en: "Order, shipment, invoice, receipt, ledger, and report screens" } },
+      { area: "Backend", items: "Java 21, Spring Boot, JdbcTemplate", use: { ko: "모듈형 모놀리스, 권한 검사, 멱등 키, 웹훅 수신함과 워커", en: "Modular monolith, permission checks, idempotency keys, webhook inbox and worker" } },
+      { area: "Data", items: "PostgreSQL (Neon), RLS, Flyway", use: { ko: "테넌트 격리, 제약·트리거로 지키는 장부 규칙, 키셋 페이지네이션", en: "Tenant isolation, book rules in constraints and triggers, keyset pagination" } },
+      { area: "Payments", items: "Toss Payments (test mode)", use: { ko: "결제 승인, 웹훅, 결제 취소, 정산 대사", en: "Confirm, webhook, cancel, settlement reconciliation" } },
+      { area: "Ops", items: "Railway, Docker, GitHub Actions", use: { ko: "단일 서비스 배포, CI에서 실제 DB로 통합 테스트", en: "Single-service deploy, integration tests on a real DB in CI" } },
     ],
+    lesson: {
+      ko: "동시성 테스트를 쓰면서 실제 결함을 1건 찾았습니다. 두 숫자를 따로 올리는 사이에 제약이 깨져 500이 나던 것을 한 문장으로 묶어 고쳤습니다. 검증한 범위와 하지 않은 범위(부하 수준, 커밋 직전 연결 끊김 등)를 구분해 적어 두는 것까지가 설계라고 생각합니다.",
+      en: "Writing the concurrency tests surfaced one real defect: a constraint broke between two separate increments and returned a 500, fixed by combining them into one statement. I treat writing down what was and wasn't verified (load levels, connection loss before commit) as part of the design.",
+    },
   },
 };

@@ -37,16 +37,16 @@ const lookingFor: L10n[] = [
 
 /* Projects: WuWa DEV is the lead story; the others back it up. */
 const featured = portfolioProjects.find((project) => project.slug === 'wuwa-dev')!
-const supporting = portfolioProjects.filter((project) => project.slug === 'alpha-media' || project.slug === 'remind')
+const supporting = portfolioProjects.filter((project) => project.slug === 'ledgerly' || project.slug === 'remind')
 
 const highlights: Record<string, L10n> = {
   'wuwa-dev': {
     ko: '드래그 정렬 버그를 상태 책임을 나눠 해결했고, 게시판 목록 조회를 386ms에서 147ms로 줄였습니다.',
     en: 'Fixed a drag-reorder bug by splitting state ownership, and cut board list loads from 386ms to 147ms.',
   },
-  'alpha-media': {
-    ko: '동시 요청 20개 통합 테스트로 중복 결제·발급이 막히는지 검증했습니다.',
-    en: 'Integration tests with 20 concurrent requests prove duplicate payments and issuance are blocked.',
+  'ledgerly': {
+    ko: '재고·청구·수금의 26가지 상황을 요청 20건씩 동시에 보내, 숫자가 틀어지지 않는지 검증했습니다.',
+    en: 'Verified 26 stock, billing, and payment scenarios with 20 simultaneous requests each.',
   },
   'remind': {
     ko: '채보 규칙과 효과 연결을 EditMode 테스트로 검증하며 개발하고 있습니다.',
